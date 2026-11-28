@@ -6,12 +6,12 @@
   "exposure": "local",
   "size": 32768,
   "sha256": "014256c393b5d6d8103bd665cd4a4c82c1d3c103284640070b8e5afc6fecf319",
-  "reference": "examples/qwen3-tts-x86_64-baremetal/build/nopray-qwen-tts.elf",
+  "reference": "build/nopray-qwen-tts.elf",
   "findings": [
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/qwen3-tts-x86_64-baremetal/build/nopray-qwen-tts.elf is byte-identical to the map (32768 bytes)"
+      "message": "build/nopray-qwen-tts.elf is byte-identical to the map (32768 bytes)"
     },
     {
       "severity": "info",

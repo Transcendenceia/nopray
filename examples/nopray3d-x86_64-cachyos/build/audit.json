@@ -6,7 +6,7 @@
   "exposure": "local",
   "size": 8192,
   "sha256": "3a26bb5088b0de9b84d11012a4368b1937c0e72b37b8e1df284d3a2627cd8728",
-  "reference": "examples/nopray3d-x86_64-cachyos/build/nopray3d",
+  "reference": "build/nopray3d",
   "findings": [
     {
       "severity": "warning",
@@ -23,7 +23,7 @@
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/nopray3d-x86_64-cachyos/build/nopray3d is byte-identical to the map (8192 bytes)"
+      "message": "build/nopray3d is byte-identical to the map (8192 bytes)"
     }
   ],
   "slots": [

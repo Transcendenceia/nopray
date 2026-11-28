@@ -47,6 +47,7 @@ Always read chapters 1 and 2. Then read the row for your task.
 | Change a working program | [7](book/07-changing-a-program.md) | AgujaESP OTA edit, jstat Phase B |
 | Expose it (LAN, internet, a tailnet) | [8](book/08-exposure.md) | httpd v2 behind Caddy, AgujaESP node |
 | Write to real hardware | [9](book/09-hardware-and-evidence.md) | AgujaESP, rung by rung |
+| Understand or audit a binary you did not map | [5](book/05-porting.md), [9](book/09-hardware-and-evidence.md), [lab 1](book/labs/01-rea-reads-the-map.md) | REA reading DOOM, Qwen and hello-aarch64 against their maps |
 
 ## The book
 
@@ -61,6 +62,7 @@ Always read chapters 1 and 2. Then read the row for your task.
 | [7 · Changing a program](book/07-changing-a-program.md) | Local edits, derived bytes, callers re-tested, hand-offs |
 | [8 · Exposure](book/08-exposure.md) | Bounded parsers inside, containment outside, gates before publishing |
 | [9 · Hardware and evidence](book/09-hardware-and-evidence.md) | The fidelity ladder, owner approval, what counts as proof |
+| [Lab 1 · REA reads the map](book/labs/01-rea-reads-the-map.md) | What a reverse engineer recovers from NOPRAY bytes, scored against the map |
 | [Editions](book/EDITIONS.md) | How the book grows after every job, and the open questions |
 
 ## The commandments
@@ -206,3 +208,24 @@ DOOM, hello-aarch64 and hello-riscv64 with symbolic fields and proves the bytes 
 - `examples/agujaesp-nopray-s3/`: ESP32-S3 160-byte probe, the PHY routine port (`ports/`, reauthored + evidence) and the live node (`node/`, imported flash set).
 
 Sizes, instruction counts and benchmark figures live in [MANUAL.md](references/MANUAL.md).
+
+## Appendix E · Companion tool: a reverse engineer (REA)
+
+NOPRAY writes bytes with their map. A reverse engineer reads bytes that have none. The two
+meet in two places:
+
+- **Before a port (chapter 5).** [REA](https://github.com/morluto/rea), with a deep provider
+  such as Ghidra, inventories the original: function starts and bodies, call graph,
+  pseudocode, runtime captures. That inventory is the first draft of the map. Pseudocode is a
+  hypothesis; the original, executed, stays the oracle.
+- **After authoring (chapter 9).** REA is a decoder that never saw the map. Its function starts
+  should be slot starts or `entry = true` labels, and its instruction starts should match the
+  slot listing. Each difference is explained in writing.
+
+Measured limits are in [lab 1](book/labs/01-rea-reads-the-map.md):
+
+- the decoder mode is inferred from the header, not taken from `slot.bits`;
+- exits and far jumps merge functions;
+- REA 6.8.0's Ghidra lane refused a soft-float RISC-V ELF and does not take raw Xtensa.
+
+Names, contracts, state and intents never come back. They live only in the map.

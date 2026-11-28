@@ -26,6 +26,12 @@ obligation table.
 ## 5.2 Procedure
 
 1. **Pin the original** and write down where it came from.
+   - If you only have the binary, inventory it first with a reverse-engineering tool (REA with
+     a deep provider such as Ghidra; [lab](labs/01-rea-reads-the-map.md)).
+   - Recovered function starts and bodies become slot candidates, and the call graph becomes a
+     checklist of contracts to establish.
+   - Treat pseudocode as a hypothesis about behaviour, never as the oracle. The original,
+     executed, is the oracle.
 2. **Define the oracle and the criterion**, including the inputs (normal, edge, malformed).
 3. **Inventory dependencies.** OS services → chapter 4 table. Libraries → only the parts the
    program actually uses (Qwen needed 14 numeric kernels, not a tensor library). Data formats →
@@ -51,6 +57,18 @@ Route-B commands: [WORKFLOW.md](../references/WORKFLOW.md) §3. Origins and evid
 - **Hidden inputs.** Locale, environment, time, uninitialized memory in the original.
 - **Imported is not ported.** Bytes compiled by someone else stay `imported` until re-authored
   and proven.
+- **A decoder's mode is a guess.** Ghidra inferred 32-bit x86 from Qwen's ELF32 Multiboot
+  header. It then decoded the 64-bit kernels as 32-bit code: 14 of 41 recovered functions stop
+  at a bad instruction, and only 16 of 37 bodies are exact. Set the mode per region when
+  recovering a mode-switching image, and declare it per slot (`slot.bits`) when mapping it.
+- **Code that does not return merges functions.**
+  - DOOM's `exit_clean` was absorbed into `start`.
+  - Qwen's `boot64` was absorbed into `boot32` across the far jump.
+  - In `hello-aarch64`, decoding ran past the exit `svc` into the string data.
+
+  Check every recovered boundary next to an exit, a far jump or a tail jump.
+- **Pseudocode parameters follow the platform ABI, not yours.** A recovered signature guesses
+  System V registers. The slot's real contract still has to be established and written down.
 
 ## 5.4 Worked examples
 
@@ -74,6 +92,12 @@ Aguja flash set imported byte-identically, flashed and read back, then a 27-byte
 installed over OTA. Wi-Fi, TLS and WireGuard are imported ESP-IDF bytes: a mapped, editable
 baseline, not a hand-written network stack.
 
+**Before route B: what a reverse engineer recovers** ([lab](labs/01-rea-reads-the-map.md)).
+REA with Ghidra was run on three NOPRAY binaries whose maps are known, so its answers could be
+scored. DOOM came back almost entirely as functions (20 of 22 bodies exact), but with no
+names, contracts or state. Qwen showed the mode trap above. Use the recovered inventory as the
+first draft of a map, then correct it against execution.
+
 **Route C cost: `jstat`** ([BENCHMARKS.md](../references/BENCHMARKS.md) Part 2). Porting the
 x86-64 validator to AArch64 took 361 s and 1.53 M tokens, where C, Rust and Go recompiled for
 free. That is the honest price of route C today.
@@ -96,6 +120,8 @@ free. That is the honest price of route C today.
 
 - Verified: route A on x86-64 bare metal (Qwen) and Xtensa (PHY); route B baseline and slot
   edit on the ESP32-S3; route C on AArch64 Linux (benchmark).
+- Verified: a reverse-engineering inventory (REA + Ghidra 12.1.4) scored against known maps on
+  x86-64 Linux, x86-64 bare metal and AArch64 Linux ([lab](labs/01-rea-reads-the-map.md)).
 - Open: a tool command that runs original and port on the same inputs (`nopray equiv`); an
   obligation list generated from the audited syscall sites; an Xtensa decoder, without which
   ported ESP32 code is checked only by execution.

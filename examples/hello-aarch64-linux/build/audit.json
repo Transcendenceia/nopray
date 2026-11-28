@@ -6,12 +6,12 @@
   "exposure": "local",
   "size": 384,
   "sha256": "83ad7aad1a700bd2e35b2b8a42eafb11747c5f795bd80b905e224b29a6f8bdf9",
-  "reference": "examples/hello-aarch64-linux/build/hello-aarch64",
+  "reference": "build/hello-aarch64",
   "findings": [
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/hello-aarch64-linux/build/hello-aarch64 is byte-identical to the map (384 bytes)"
+      "message": "build/hello-aarch64 is byte-identical to the map (384 bytes)"
     }
   ],
   "slots": [

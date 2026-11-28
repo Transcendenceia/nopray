@@ -18,10 +18,10 @@ fn skill_docs(root: &Path) -> Vec<PathBuf> {
         root.join("README.md"),
         root.join("README.es.md"),
     ];
-    for dir in ["book", "references"] {
-        docs.extend(markdown_in(&root.join(dir), false));
-    }
+    docs.extend(markdown_in(&root.join("book"), true));
+    docs.extend(markdown_in(&root.join("references"), false));
     docs.extend(markdown_in(&root.join("examples"), true));
+    docs.retain(|d| d.exists()); // installed copies may omit the Spanish README
     docs.sort();
     docs
 }

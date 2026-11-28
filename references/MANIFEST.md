@@ -153,7 +153,7 @@ Errors fail `audit`; warnings fail `audit --strict`.
 
 | Code | Severity | Meaning |
 |---|---|---|
-| R000 / R001 | info / error | Reference binary identical / different (size, bytes, first offset, owning slot) |
+| R000 / R001 | info / error | Reference binary identical / different (size, bytes, first offset, owning slot). The reference is named relative to the app directory (`build/calc`), or by file name alone when it lies outside it, so `audit.json` never depends on the working directory or records a host path. |
 | E001-E004 | error | ELF unreadable, wrong class, wrong `e_machine`, `e_entry` != manifest entry |
 | E003 | warning | `e_type` is not `ET_EXEC` |
 | E005 | error | `PT_INTERP` or `PT_DYNAMIC` present |
