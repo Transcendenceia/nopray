@@ -7,6 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::fmt::Write as _;
+use std::path::Path;
 
 use serde::Serialize;
 
@@ -184,6 +185,28 @@ struct Decoded {
     index: usize,
     insns: Vec<Insn>,
     coverage: Coverage,
+}
+
+/// How a reference binary is named in the report. A file inside the app directory is named
+/// relative to it (`build/calc`), whatever the working directory of the invocation, so a
+/// regenerated `audit.json` only changes when the evidence does. A file outside it is named by
+/// its file name alone: committed evidence never records host paths.
+pub fn reference_label(root: &Path, path: &Path) -> String {
+    let inside = match (root.canonicalize(), path.canonicalize()) {
+        (Ok(root), Ok(file)) => file.strip_prefix(&root).ok().map(Path::to_path_buf),
+        _ => None,
+    };
+    match inside {
+        Some(rel) => rel
+            .components()
+            .map(|c| c.as_os_str().to_string_lossy())
+            .collect::<Vec<_>>()
+            .join("/"),
+        None => path.file_name().map_or_else(
+            || path.display().to_string(),
+            |n| n.to_string_lossy().into_owned(),
+        ),
+    }
 }
 
 /// Runs every check. `reference` is an existing binary that must equal the built image.
@@ -1604,6 +1627,24 @@ pub(crate) fn resolve_syscall(insns: &[Insn], idx: usize, targets: &BTreeSet<u64
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn reference_label_is_relative_to_the_app_and_never_a_host_path() {
+        let base = std::env::temp_dir().join(format!("nopray-ref-{}", std::process::id()));
+        let app = base.join("app");
+        std::fs::create_dir_all(app.join("build")).unwrap();
+        std::fs::write(app.join("build/prog"), b"x").unwrap();
+        std::fs::write(base.join("dump.bin"), b"x").unwrap();
+        let absolute = app.join("build/prog");
+        let dotted = app.join("./build/../build/prog");
+        assert_eq!(super::reference_label(&app, &absolute), "build/prog");
+        assert_eq!(super::reference_label(&app, &dotted), "build/prog");
+        assert_eq!(
+            super::reference_label(&app, &base.join("dump.bin")),
+            "dump.bin"
+        );
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
     use super::*;
 
     #[test]

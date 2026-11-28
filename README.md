@@ -158,7 +158,7 @@ The skill teaches a method, not a catalogue of demos. [`SKILL.md`](./SKILL.md) i
 OS, bare metal, porting, performance, changing a program, exposure, and hardware evidence.
 Each chapter has a principle, a procedure, traps, worked examples from this repository,
 problems with acceptance checks, and the state of knowledge. The applications above are its
-solved exercises. The book grows after every job ([`book/EDITIONS.md`](./book/EDITIONS.md)).
+solved exercises. Its first lab scores a reverse engineer ([REA](https://github.com/morluto/rea) with Ghidra) reading NOPRAY binaries against their maps ([`book/labs/`](./book/labs/01-rea-reads-the-map.md)). The book grows after every job ([`book/EDITIONS.md`](./book/EDITIONS.md)).
 
 Drop this repository into your agent's skills directory (OpenClaw, Claude Code, Codex, Antigravity, etc.) pointing to [`SKILL.md`](./SKILL.md), then prompt:
 

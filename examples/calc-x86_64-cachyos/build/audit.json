@@ -6,7 +6,7 @@
   "exposure": "local",
   "size": 4096,
   "sha256": "93227890dd57f148b30d3f77855097b74201504017a062e917cff4d371879db6",
-  "reference": "examples/calc-x86_64-cachyos/build/calc",
+  "reference": "build/calc",
   "findings": [
     {
       "severity": "warning",
@@ -29,7 +29,7 @@
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/calc-x86_64-cachyos/build/calc is byte-identical to the map (4096 bytes)"
+      "message": "build/calc is byte-identical to the map (4096 bytes)"
     }
   ],
   "slots": [

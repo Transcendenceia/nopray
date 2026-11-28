@@ -172,7 +172,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             let reference_path = binary.or_else(|| default_ref.exists().then_some(default_ref));
             let reference = match &reference_path {
                 Some(p) => Some((
-                    p.display().to_string(),
+                    audit::reference_label(&app.root, p),
                     fs::read(p).with_context(|| format!("reading {}", p.display()))?,
                 )),
                 None => None,

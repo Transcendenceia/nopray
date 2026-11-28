@@ -47,6 +47,10 @@ Three things make a change safe:
 - **"Only one slot changed" with a moved address.** A hard-coded `abs64` to the old address
   still points there. Fields prevent this. Literal pointers need `C017` labels or a manual
   search.
+- **Regenerated evidence mistaken for someone else's change.** `build/audit.json` and
+  `MAP.md` are derived from the bytes. Regenerate and compare them before calling a diff
+  foreign. Two of them once differed only by the directory the audit was run from. Since
+  28/11 the reference is named relative to the app, so that diff no longer appears.
 - **Context drift between agents.** The agent that wrote v1 is gone. Phase B of the jstat
   benchmark gave v1 to a fresh agent, and the manifest and intents were the only memory it had.
 

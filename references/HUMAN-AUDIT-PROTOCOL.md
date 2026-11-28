@@ -25,6 +25,20 @@ strings -n 6 -t x delivered.bin     # every human-readable string and its offset
 
 Compare the objdump listing with the slot listings and the syscall table in `build/MAP.md`.
 
+A reverse engineer that never saw the map is a stronger second opinion than a linear
+disassembler. With [REA](https://github.com/morluto/rea) and a deep provider such as Ghidra:
+
+```bash
+rea decompile-all "$PWD/delivered.bin" --output "$PWD/rea-out" --provider ghidra --format json
+rea instructions "$PWD/delivered.bin" 0x400100 --provider ghidra --format json   # one function
+```
+
+Every recovered function start should be a slot start or an `entry = true` label, and every
+instruction start should match the slot listing. Explain each difference in writing. Known
+causes are exits and far jumps that merge two functions, and a decoder mode inferred from the
+header instead of `slot.bits`. The method and the measured results are in
+[the REA lab](../book/labs/01-rea-reads-the-map.md).
+
 ## 3. Questions every review answers in writing
 
 1. Which syscalls (or MMIO windows) can the program reach? Any site unresolved, and why?
@@ -38,6 +52,8 @@ Compare the objdump listing with the slot listings and the syscall table in `bui
 7. What does the audit's `origin` line say, and does each `reauthored` slot's `evidence`
    really compare it with the routine it replaces?
 8. What was run, where, with which inputs (including malformed ones), and what was observed?
+9. Did an independent decoder (objdump, REA) agree with the slot listings? List every
+   disagreement and its cause.
 
 ## 4. Runtime evidence
 

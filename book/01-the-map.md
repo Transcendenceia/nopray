@@ -59,6 +59,13 @@ Field reference: [MANIFEST.md](../references/MANIFEST.md). Layout patterns:
 Run `$T context examples/nopray-doom-x86_64-cachyos fill_rect` to see what the map tells an
 agent about one routine of a 32 KiB program without reading the rest.
 
+**What the bytes give back without the map** ([REA lab](labs/01-rea-reads-the-map.md)). A
+reverse-engineering tool that never saw `nopray.toml` (REA with Ghidra 12.1.4) found 21 of
+DOOM's 22 entry points and 20 exact function bodies: the instructions are all in the bytes.
+It recovered none of the 22 names, none of the 15 contracts, none of the 57 state-field names,
+and no intents. That gap is what the map is for. The bytes carry the instructions; the map
+carries what the next agent needs in order to change them.
+
 ## 1.5 Problems
 
 Each problem is solved when its acceptance check passes. Do not look at an example's slots

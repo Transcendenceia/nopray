@@ -6,12 +6,12 @@
   "exposure": "local",
   "size": 384,
   "sha256": "c4eb6cd145c51b6b55226b6c21107d59111b36d28cf9a7ccef5b64b6ec9444bd",
-  "reference": "examples/hello-riscv64-linux/build/hello-riscv64",
+  "reference": "build/hello-riscv64",
   "findings": [
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/hello-riscv64-linux/build/hello-riscv64 is byte-identical to the map (384 bytes)"
+      "message": "build/hello-riscv64 is byte-identical to the map (384 bytes)"
     }
   ],
   "slots": [

@@ -35,6 +35,9 @@ A negative test belongs in the evidence too: the system rejected a broken input.
 ## 9.2 Procedure
 
 1. Run static checks first: `audit --strict`, and `audit --binary` against any reference.
+   When a reverse engineer is available, decode the same bytes with it too (REA with Ghidra;
+   [audit protocol](../references/HUMAN-AUDIT-PROTOCOL.md) §2). Record the agreement and every
+   disagreement with its cause.
 2. Emulate, with a negative fixture: a one-bit corruption that must be rejected. State the
    emulator's fidelity limits (ROM version, peripherals, flash model, `-kernel` shortcuts).
 3. Identify the target with read-only commands: chip, revision, memory, security state.
@@ -60,6 +63,9 @@ A negative test belongs in the evidence too: the system rejected a broken input.
   module. Do not flash it.
 - **Overclaiming.** Running the bytes is not booting from flash, and booting from flash is not
   a working node. Name the rung reached.
+- **An independent decoder can disagree for the wrong reason.** Given Qwen's ELF32 header, it
+  decoded 64-bit code as 32-bit ([lab 1](labs/01-rea-reads-the-map.md)). Before counting a
+  disagreement against the bytes, check the decoder's mode against `slot.bits`.
 
 ## 9.4 Worked example: AgujaESP, rung by rung
 
@@ -85,6 +91,12 @@ Source: [EVIDENCE.md](../examples/agujaesp-nopray-s3/EVIDENCE.md).
 At every step the README states what has not been shown. Examples: SPI boot of the probe on
 real hardware, a signed OTA, rollback under failure.
 
+**Second opinion on DOOM** ([lab 1](labs/01-rea-reads-the-map.md)). Ghidra, through REA,
+had never seen the map. It decoded the 2,595 instructions it shares with NOPRAY's slot
+listing with the same start addresses and mnemonics. The only instructions either side listed
+alone were NOP padding. That is static evidence from a second implementation, at no hardware
+risk.
+
 ## 9.5 Problems
 
 1. ★ **Negative fixture.** For any example with an integrity check, write the one-bit
@@ -104,6 +116,7 @@ real hardware, a signed OTA, rollback under failure.
 - **Verified:**
   - ESP32-S3 at rungs 1–6: probe to RAM execution, imported node to live behaviour
   - QEMU/KVM bare metal on x86-64 (Qwen)
+  - independent decoding of a whole x86-64 program (DOOM, REA + Ghidra 12.1.4)
 - **Open:**
   - an all-authored image booting from flash on real hardware
   - RISC-V and AArch64 boards

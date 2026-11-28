@@ -6,7 +6,7 @@
   "exposure": "local",
   "size": 160,
   "sha256": "2bac9d92778dc26866288ac50fc842654022dd02791322c122304c52b9b25b86",
-  "reference": "./build/agujaesp-s3-uart.bin",
+  "reference": "build/agujaesp-s3-uart.bin",
   "findings": [
     {
       "severity": "warning",
@@ -24,7 +24,7 @@
     {
       "severity": "info",
       "code": "R000",
-      "message": "./build/agujaesp-s3-uart.bin is byte-identical to the map (160 bytes)"
+      "message": "build/agujaesp-s3-uart.bin is byte-identical to the map (160 bytes)"
     }
   ],
   "slots": [

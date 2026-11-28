@@ -14,6 +14,7 @@ After every NOPRAY job, before closing it, ask four questions.
 | A complete, verified case worth studying | **Worked examples** | The case, its numbers, and a link to its evidence file. Failures and losses qualify. |
 | A new verified fact about a target, tool or technique | **State of knowledge** | Move it from *Open* to *Verified*, with the evidence link |
 | A task that would train the next agent | **Problems** | Difficulty ★–★★★ and acceptance checks a reviewer can run |
+| An experiment that measured the method itself | **Labs** (`labs/NN-*.md`) | Question, setup with versions and digests, method, results, what it teaches (linked from the chapters), limits |
 
 Rules:
 
@@ -41,12 +42,15 @@ Rules:
 | 27/11/2026 | AgujaESP | ESP32-S3 ROM probe on QEMU and the board, the PHY routine port, a live tailnet node from an imported flash set, ESP container audit (`E014`–`E016`), a slot edit over OTA |
 | 27/11/2026 | Agent ergonomics | Symbolic fields, `I001` as an error with bit hints, `context`, per-slot `origin`/`evidence` and the hand-written share |
 | 27/11/2026 | **The book** | The skill rewritten as nine chapters, each with principle, procedure, traps, worked examples, problems and state of knowledge, plus this growth protocol |
+| 28/11/2026 | REA lab | [Lab 1](labs/01-rea-reads-the-map.md): a reverse engineer (REA + Ghidra 12.1.4) scored against known maps; traps on decoder mode and non-returning code (chapter 5); independent decoding as evidence (chapter 9, audit protocol); `audit.json` names its reference relative to the app |
 
 ## Open questions the next editions should answer
 
 - An all-authored image booting from flash on real hardware (chapter 9)
 - Differential execution for ports (`nopray equiv`, [MANUAL.md](../references/MANUAL.md) §7),
   so that "equivalent" becomes a tool check (chapter 5)
-- Thumb and Xtensa decoders with their field kinds (chapters 2 and 9)
+- Thumb and Xtensa decoders with their field kinds (chapters 2 and 9). Ghidra 12.1.4 ships an
+  Xtensa processor module, but REA 6.8.0 does not open raw Xtensa images; whether it can
+  independently decode the AgujaESP slots is UNVERIFIED
 - Vector kernels outside x86-64, and a method for compute-bound stages (chapter 6)
 - A fuzzing harness shipped with the tool (chapter 8)

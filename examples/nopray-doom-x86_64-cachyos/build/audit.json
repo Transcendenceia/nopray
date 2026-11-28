@@ -6,12 +6,12 @@
   "exposure": "local",
   "size": 32768,
   "sha256": "77aa83aaa52914465d12d4f8f385c6aef1948d97e91d62f190e20dfd776c156e",
-  "reference": "examples/nopray-doom-x86_64-cachyos/build/nopray-doom",
+  "reference": "build/nopray-doom",
   "findings": [
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/nopray-doom-x86_64-cachyos/build/nopray-doom is byte-identical to the map (32768 bytes)"
+      "message": "build/nopray-doom is byte-identical to the map (32768 bytes)"
     }
   ],
   "slots": [

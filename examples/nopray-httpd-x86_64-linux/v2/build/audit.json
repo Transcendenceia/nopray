@@ -6,7 +6,7 @@
   "exposure": "internet",
   "size": 40960,
   "sha256": "5abe5a32236cdb0ec5317ae20f501e34a728c391f80df0a1fb25c051fd474c7d",
-  "reference": "examples/nopray-httpd-x86_64-linux/v2/build/nopray-httpd",
+  "reference": "build/nopray-httpd",
   "findings": [
     {
       "severity": "warning",
@@ -16,7 +16,7 @@
     {
       "severity": "info",
       "code": "R000",
-      "message": "examples/nopray-httpd-x86_64-linux/v2/build/nopray-httpd is byte-identical to the map (40960 bytes)"
+      "message": "build/nopray-httpd is byte-identical to the map (40960 bytes)"
     }
   ],
   "slots": [
